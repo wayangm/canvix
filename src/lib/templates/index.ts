@@ -48,7 +48,7 @@ export const BASE_TEMPLATES: TemplateDef[] = [
  */
 // Koleksi kustom instance (batch 1..n) di-append SETELAH varian supaya
 // tepat N desain — tidak ikut ter-variant-kan oleh templateVariants().
-export const TEMPLATES: TemplateDef[] = [...BASE_TEMPLATES, ...templateVariants(BASE_TEMPLATES), ...COLLECTION_CUSTOM]
+export const TEMPLATES: TemplateDef[] = [...COLLECTION_CUSTOM, ...BASE_TEMPLATES, ...templateVariants(BASE_TEMPLATES)]
 
 export function templatesAsRecords(): TemplateRecord[] {
   return TEMPLATES.map((t) => ({
