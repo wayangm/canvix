@@ -23,6 +23,7 @@ import { COLLECTION_V08_DOCS } from './collection-v08-docs'
 import { COLLECTION_V08_THUMBNAILS } from './collection-v08-thumbnails'
 import { COLLECTION_V08_LOGOS } from './collection-v08-logos'
 import { COLLECTION_V17_FIELDS } from './collection-v17-fields'
+import { COLLECTION_CUSTOM } from './collection-custom'
 import { templateVariants } from './variants'
 
 export type { TemplateDef } from './helpers'
@@ -45,7 +46,9 @@ export const BASE_TEMPLATES: TemplateDef[] = [
  * Variants are derived at module load, so the shipped bytes stay at
  * the originals' size; the DB seed materialises the same list.
  */
-export const TEMPLATES: TemplateDef[] = [...BASE_TEMPLATES, ...templateVariants(BASE_TEMPLATES)]
+// Koleksi kustom instance (batch 1..n) di-append SETELAH varian supaya
+// tepat N desain — tidak ikut ter-variant-kan oleh templateVariants().
+export const TEMPLATES: TemplateDef[] = [...BASE_TEMPLATES, ...templateVariants(BASE_TEMPLATES), ...COLLECTION_CUSTOM]
 
 export function templatesAsRecords(): TemplateRecord[] {
   return TEMPLATES.map((t) => ({
